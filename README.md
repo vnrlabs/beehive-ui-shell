@@ -4,7 +4,7 @@ Install `vnrlabs/ui-shell` with Composer in a Laravel 13 web host on PHP 8.5. La
 
 UI Shell requires Platform Foundation and the neutral Hook Contracts. Bind a host-selected `HookDispatcher` for contributed slots. The Composer test harness works independently of Identity, user management, menu persistence and a concrete hook runtime.
 
-Run `composer validate --strict --no-check-lock`, `composer --working-dir=tests/ci test` and `UI_SHELL_TEST_API_ONLY=1 composer --working-dir=tests/ci test` from this package directory. The API-only check installs Foundation in a separate host. Include the shell's `resources/css/shell.css` from the host's Vite entry when using the built-in layouts.
+Run `composer validate --strict --no-check-lock`, `composer test:release` and `UI_SHELL_TEST_API_ONLY=1 composer test:release` from this package directory. The API-only check installs Foundation in a separate host. Include the shell's `resources/css/shell.css` from the host's Vite entry when using the built-in layouts.
 
 Extend `ui-shell::layouts.public` or `ui-shell::layouts.admin` and define `content` with `@section`. Both layouts support `header`, `navigation`, `footer`, and the `head` and `scripts` stacks. Pass plain `pageTitle` view data for the document title. The admin frame includes a sidebar that stacks above content on smaller screens.
 
@@ -24,4 +24,4 @@ For a local checkout with the repository's frontend dependencies installed, veri
 
 ## Standalone CI
 
-Run `composer --working-dir=tests/ci test` with PHP 8.5, Git and Composer. The test fixture fetches the pinned standalone dependencies into a temporary directory. Development aliases exist only in the clean consumer fixture. See [migration provenance](MIGRATION_PROVENANCE.md) for the original source revision.
+Run `composer test:release` with PHP 8.5 and Composer. The fixture installs UI Shell from the checkout and resolves published dependencies from default Packagist. It also verifies a separate API-only host. See [migration provenance](MIGRATION_PROVENANCE.md) for the original source revision.

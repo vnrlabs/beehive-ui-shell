@@ -18,7 +18,11 @@
         }
     },
     "scripts": {
-        "test": "sh tests/install-host.sh"
+        "test": "sh tests/install-host.sh",
+        "test:release": [
+            "@test",
+            "UI_SHELL_TEST_API_ONLY=1 sh tests/install-host.sh"
+        ]
     },
     "extra": {
         "laravel": {
