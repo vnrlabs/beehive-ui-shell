@@ -23,7 +23,7 @@ jobs:
   release:
     permissions:
       contents: write
-    uses: vnrlabs/beehive-workflows/.github/workflows/package-release.yml@0d028c67c84a89bcd4c3b4b9a9b16bc5672c1852
+    uses: vnrlabs/beehive-workflows/.github/workflows/package-release.yml@c464df9b97f9faaab4a947e6c1bd5eafbe0eebcf
     with:
       package: vnrlabs/ui-shell
       destination: vnrlabs/beehive-ui-shell

@@ -41,7 +41,15 @@ final class NavigationRegistryTest extends ShellHostTestCase
     public function test_invalid_definitions_are_rejected_before_a_tree_is_returned(): void
     {
         $this->inHost(function (Application $app): void {
-            $item = static fn (string $key, ?string $parent = null, string $area = 'admin', ?string $route = null): NavigationItem => new NavigationItem($key, 'vnrlabs/fixture', $area, 'example', 'fixture::menu.item', parent: $parent, route: $route);
+            $item = static fn (string $key, ?string $parent = null, string $area = 'admin', ?string $route = null): NavigationItem => new NavigationItem(
+                $key,
+                'vnrlabs/fixture',
+                $area,
+                'example',
+                'fixture::menu.item',
+                parent: $parent,
+                route: $route,
+            );
             $cases = [
                 'duplicate_key' => [$item('a.root'), $item('a.root')],
                 'unknown_parent' => [$item('a.root', 'a.missing')],
